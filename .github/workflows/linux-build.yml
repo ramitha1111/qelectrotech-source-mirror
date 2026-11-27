@@ -15,11 +15,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   linux:
     name: Build and test (Qt 6, Debug)
     runs-on: ubuntu-latest
     container: ubuntu:26.04
+    timeout-minutes: 120
 
     steps:
       - name: Install build and test dependencies
